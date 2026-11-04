@@ -135,36 +135,38 @@ export default function Prediction() {
                                         <th className="px-4 py-3 text-left">Area</th>
                                         <th className="px-4 py-3 text-left">Police Station</th>
                                         <th className="px-4 py-3 text-left">Risk</th>
-                                        <th className="px-4 py-3 text-left">Details</th>
+                                       
                                     </tr>
                                 </thead>
                                 <tbody>
                                     {currentRows.map((item) => (
-                                        <tr key={item.grid_id} className="border-b">
-                                            <td className="px-4 py-3">{item.grid_id}</td>
-                                            <td className="px-4 py-3">{item.area_name}</td>
-                                            <td className="px-4 py-3">{item.police_station}</td>
-                                            <td className="px-4 py-3 font-semibold">
-                                                <span className={
-                                                    item.risk_level === 2
-                                                        ? "text-red-600"
-                                                        : item.risk_level === 1
-                                                            ? "text-yellow-600"
-                                                            : "text-green-600"
-                                                }>
-                                                    {getRiskLabel(item.risk_level)}
-                                                </span>
-                                            </td>
-                                            <td className="px-4 py-3">
-                                                <button
-                                                    onClick={() => setSelectedPrediction(item)}
-                                                    className="bg-blue-600 text-white px-3 py-1 rounded"
-                                                >
-                                                    View
-                                                </button>
-                                            </td>
-                                        </tr>
-                                    ))}
+    <tr key={item.grid_id} className="border-b">
+        <td className="px-4 py-3">{item.grid_id}</td>
+
+        <td className="px-4 py-3">
+            {item.area_name}
+        </td>
+
+        <td className="px-4 py-3">
+            {item.police_station}
+        </td>
+
+        <td className="px-4 py-3 font-semibold">
+            <span
+                className={
+                    item.risk_level === 2
+                        ? "text-red-600"
+                        : item.risk_level === 1
+                            ? "text-yellow-600"
+                            : "text-green-600"
+                }
+            >
+                {getRiskLabel(item.risk_level)}
+            </span>
+        </td>
+    </tr>
+))}
+                                    
                                 </tbody>
                             </table>
                         </div>

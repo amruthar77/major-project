@@ -13,6 +13,8 @@ import AdminManagement from "../pages/AdminManagement";
 import Login from "../pages/Login";
 import Register from "../pages/Register";
 import Unauthorized from "../pages/Unauthorized";
+import AIModelPage from "../pages/AIModelPage";
+import About from "../pages/About";
 
 import ProtectedRoute from "./ProtectedRoute";
 
@@ -39,6 +41,11 @@ export default function AppRoutes() {
             <Route
                 path="/unauthorized"
                 element={<Unauthorized />}
+            />
+
+            <Route
+                path="/about"
+                element={<About />}
             />
 
 
@@ -85,6 +92,11 @@ export default function AppRoutes() {
                 <Route
                     path="/prediction"
                     element={<Prediction />}
+                />
+
+                <Route
+                    path="/ai-models"
+                    element={<AIModelPage />}
                 />
 
                 <Route

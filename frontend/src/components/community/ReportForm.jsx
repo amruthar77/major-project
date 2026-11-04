@@ -16,6 +16,8 @@ export default function ReportForm() {
         user?.email || ""
     );
 
+     const [aadhaarNumber, setAadhaarNumber] = useState("");
+
     const [suggestions, setSuggestions] = useState([]);
 
     const [selectedLocation, setSelectedLocation] =
@@ -146,6 +148,16 @@ export default function ReportForm() {
 
             return;
         }
+        
+        if (!aadhaarNumber.trim()) {
+    alert("Please enter your Aadhaar number.");
+    return;
+}
+
+if (!/^\d{12}$/.test(aadhaarNumber.trim())) {
+    alert("Please enter a valid 12-digit Aadhaar number.");
+    return;
+}
 
         if (!email.trim()) {
 
@@ -171,7 +183,9 @@ export default function ReportForm() {
 
                     longitude:
                         selectedLocation.longitude,
-
+                    
+                    grid_id: selectedLocation.grid_id || null,
+                    
                     category,
 
                     description,
@@ -180,7 +194,9 @@ export default function ReportForm() {
                         phoneNumber.trim(),
 
                     email:
-                        email.trim()
+                        email.trim(),
+
+                    aadhaar_number: aadhaarNumber.trim(),
                 }
             );
 
@@ -199,6 +215,8 @@ export default function ReportForm() {
             setDescription("");
 
             setPhoneNumber("");
+ 
+            setAadhaarNumber("");
 
             setEmail(
                 user?.email || ""
@@ -438,6 +456,26 @@ export default function ReportForm() {
 
                     </div>
 
+                    <div>
+    <label className="block text-sm font-medium text-slate-700 mb-2">
+        Aadhaar Number
+    </label>
+
+    <input
+        type="text"
+        inputMode="numeric"
+        maxLength={12}
+        value={aadhaarNumber}
+        onChange={(e) =>
+            setAadhaarNumber(
+                e.target.value.replace(/\D/g, "")
+            )
+        }
+        placeholder="Enter 12-digit Aadhaar number"
+        className="w-full px-4 py-3 border border-slate-300 rounded-lg
+                   focus:outline-none focus:ring-2 focus:ring-blue-500"
+    />
+</div>
 
                     {/* ================================================= */}
                     {/* LOCATION */}

@@ -30,3 +30,36 @@ backend/test_*.py
 backend/police_credentials.csv
 backend/isrgrootx1.pem
 data/FIR_Details_Data.csv
+
+
+# Python environments
+.venv/
+venv/
+env/
+torch_test/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Node dependencies and builds
+node_modules/
+dist/
+build/
+
+# IDE and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp

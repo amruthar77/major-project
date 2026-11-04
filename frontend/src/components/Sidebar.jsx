@@ -71,14 +71,10 @@ export default function Sidebar({ isOpen, onClose }) {
     return (
         <aside
             className={`
-                fixed left-0 top-0 bottom-0 z-[2000]
-                w-72 bg-slate-900 text-white shadow-2xl
+                ci-sidebar fixed left-0 top-0 bottom-0 z-[2000]
+                w-72 bg-gradient-to-b from-indigo-950 via-indigo-900 to-slate-900 text-white shadow-2xl
                 transform transition-transform duration-200
-                ${
-                    isOpen
-                        ? "translate-x-0"
-                        : "-translate-x-full"
-                }
+                ${isOpen ? "ci-open" : ""}
             `}
         >
 
@@ -92,34 +88,23 @@ export default function Sidebar({ isOpen, onClose }) {
                     px-6
                     py-5
                     border-b
-                    border-slate-700
+                    border-white/10
                 "
             >
 
                 <div className="flex items-center gap-3">
 
-                    <div
-                        className="
-                            w-9
-                            h-9
-                            rounded-lg
-                            bg-blue-600
-                            flex
-                            items-center
-                            justify-center
-                            font-bold
-                        "
-                    >
+                    <div className="ci-brand-mark">
                         CI
                     </div>
 
                     <div>
 
-                        <div className="font-semibold">
+                        <div className="ci-brand-name">
                             Crime Intelligence
                         </div>
 
-                        <div className="text-xs text-slate-400">
+                        <div className="ci-brand-subtitle">
                             {role === "ADMIN"
                                 ? "Administration"
                                 : "Police Operations"}
@@ -131,11 +116,7 @@ export default function Sidebar({ isOpen, onClose }) {
 
                 <button
                     onClick={onClose}
-                    className="
-                        p-2
-                        rounded-lg
-                        hover:bg-slate-800
-                    "
+                    className="ci-sidebar-close p-2 rounded-lg hover:bg-white/10"
                     aria-label="Close menu"
                 >
                     <FiX size={20} />
@@ -148,25 +129,10 @@ export default function Sidebar({ isOpen, onClose }) {
 
             {role === "POLICE" && (
 
-                <div
-                    className="
-                        mx-4
-                        mt-5
-                        rounded-xl
-                        bg-slate-800
-                        px-4
-                        py-3
-                    "
-                >
+                <div className="ci-station-card mx-4 mt-5 rounded-xl px-4 py-3">
 
                     <div
-                        className="
-                            flex
-                            items-center
-                            gap-2
-                            text-xs
-                            text-slate-400
-                        "
+                        className="ci-station-label flex items-center gap-2 text-xs"
                     >
 
                         <FiShield size={14} />
@@ -176,11 +142,7 @@ export default function Sidebar({ isOpen, onClose }) {
                     </div>
 
                     <div
-                        className="
-                            mt-1
-                            text-sm
-                            font-semibold
-                        "
+                        className="ci-station-name mt-1 text-sm font-semibold"
                     >
                         {user?.police_station || "Not assigned"}
                     </div>
@@ -193,11 +155,7 @@ export default function Sidebar({ isOpen, onClose }) {
             {/* NAVIGATION */}
 
             <nav
-                className="
-                    px-4
-                    py-5
-                    space-y-2
-                "
+                className="ci-nav px-4 py-5 space-y-2"
             >
 
                 {links.map(
@@ -216,21 +174,9 @@ export default function Sidebar({ isOpen, onClose }) {
                                 to === "/police"
                             }
                             className={({ isActive }) =>
-                                `
-                                flex
-                                items-center
-                                gap-3
-                                px-4
-                                py-3
-                                rounded-xl
-                                text-sm
-                                font-medium
-                                transition
-                                ${
-                                    isActive
-                                        ? "bg-blue-600 text-white"
-                                        : "text-slate-300 hover:bg-slate-800 hover:text-white"
-                                }
+                                `ci-nav-link
+                                flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition
+                                ${isActive ? "ci-nav-active" : ""}
                                 `
                             }
                         >

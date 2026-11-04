@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../services/api";
-import Navbar from "../components/Navbar";
+import DashboardLayout from "../layouts/DashboardLayout";
 
 export default function CitizenCommunityReports() {
   const navigate = useNavigate();
@@ -64,6 +64,7 @@ export default function CitizenCommunityReports() {
   };
 
   return (
+    <DashboardLayout>
     <div className="citizen-page">
 
       <div className="citizen-topbar">
@@ -434,6 +435,6 @@ export default function CitizenCommunityReports() {
       `}</style>
 
       </div>
-    
+    </DashboardLayout>
   );
 }

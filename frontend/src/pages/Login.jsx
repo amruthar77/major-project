@@ -1,268 +1,148 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import emblem from "../assets/portal/karnataka-emblem.png";
+import vidhanaSoudha from "../assets/portal/vidhana-soudha-auth.jpg";
 
 export default function Login() {
-
     const navigate = useNavigate();
     const { login } = useAuth();
 
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
-
     const [showPassword, setShowPassword] = useState(false);
     const [error, setError] = useState("");
     const [loading, setLoading] = useState(false);
 
     const handleSubmit = async (e) => {
-
         e.preventDefault();
-
         setError("");
         setLoading(true);
 
         try {
-
-            const response = await login(
-                email,
-                password
-            );
-
+            const response = await login(email, password);
             const role = response.user.role;
 
-            if (role === "ADMIN") {
-                navigate("/");
-            }
-            else if (role === "POLICE") {
-                navigate("/police");
-            }
-            else if (role === "CITIZEN") {
-                navigate("/citizen");
-            }
-
+            if (role === "ADMIN") navigate("/");
+            else if (role === "POLICE") navigate("/police");
+            else if (role === "CITIZEN") navigate("/citizen");
         } catch (error) {
-
             setError(
                 error.response?.data?.error ||
                 "Login failed. Please check your credentials."
             );
-
         } finally {
             setLoading(false);
         }
     };
 
     return (
-        <div className="auth-page">
+        <div
+            className="ci-auth-screen ci-login-screen"
+            style={{ "--ci-auth-image": `url(${vidhanaSoudha})` }}
+        >
+            <div className="ci-login-background" />
+            <div className="ci-login-tint" />
+            <div className="ci-login-waves" />
+            <div className="ci-project-title">
+    AI Based Predictive Crime Analysis and Hotspot Detection System
+    
+</div>
+            <div className="ci-login-content">
+                <section className="ci-login-left">
+                    <div className="ci-ksp-auth-brand">
+                        <img src={emblem} alt="Karnataka State Police" />
+                        <div>
+                            <div className="ci-ksp-auth-kannada">ಕರ್ನಾಟಕ ರಾಜ್ಯ ಪೊಲೀಸ್</div>
+                            <div className="ci-ksp-auth-name">Karnataka State Police</div>
+                            <div className="ci-ksp-auth-gov">Government of Karnataka</div>
+                        </div>
+                    </div>
 
-            {/* LEFT PANEL */}
-
-            <div className="auth-visual">
-
-                <div className="auth-brand">
-                    <div className="brand-mark">CI</div>
-
-                    <div>
-                        <div className="brand-name">
+                    {/* <div className="ci-login-message">
+                        <div className="ci-auth-kicker">SMART CITY CRIME INTELLIGENCE</div>
+                        <h1>
                             Crime Intelligence
-                        </div>
-
-                        <div className="brand-subtitle">
-                            Smart City Safety Platform
-                        </div>
-                    </div>
-                </div>
-
-
-                <div className="auth-visual-content">
-
-                    <div className="security-icon">
-                        ◉
-                    </div>
-
-                    <h1>
-                        Data-driven intelligence
-                        for safer communities.
-                    </h1>
-
-                    <p>
-                        Analyze crime patterns, identify
-                        hotspots and support intelligent
-                        patrol planning through a unified
-                        intelligence platform.
-                    </p>
-
-                </div>
-
-
-                <div className="auth-footer">
-                    AI-Powered Crime Analysis &nbsp;•&nbsp;
-                    Secure Access
-                </div>
-
-            </div>
-
-
-            {/* RIGHT PANEL */}
-
-            <div className="auth-form-panel">
-
-                <div className="auth-form-container">
-
-                    <div className="mobile-brand">
-                        <div className="brand-mark">
-                            CI
-                        </div>
-
-                        <strong>
-                            Crime Intelligence
-                        </strong>
-                    </div>
-
-
-                    <div className="auth-heading">
-
-                        <span className="auth-eyebrow">
-                            SECURE ACCESS
-                        </span>
-
-                        <h2>
-                            Welcome back
-                        </h2>
-
+                            <span>for Safer Communities</span>
+                        </h1>
                         <p>
-                            Sign in to access your intelligence
-                            dashboard.
+                            Data-driven insights to identify crime hotspots,
+                            optimize patrol planning and strengthen public safety
+                            across Bengaluru and Karnataka.
                         </p>
 
-                    </div>
-
-
-                    {error && (
-                        <div className="auth-error">
-                            <span>!</span>
-                            {error}
+                        <div className="ci-login-features">
+                            <div><b>♢</b><span>Predict<br />Risk Areas</span></div>
+                            <div><b>↗</b><span>Optimize<br />Patrol Routes</span></div>
+                            <div><b>♧</b><span>Citizen<br />Reports</span></div>
+                            <div><b>⌖</b><span>Data-Driven<br />Policing</span></div>
                         </div>
-                    )}
+                    </div> */}
 
+                    <div className="ci-login-footer">
+                        SMART INDIAN CITIES&nbsp;&nbsp;•&nbsp;&nbsp; SECURE CITIZENS&nbsp;&nbsp;•&nbsp;&nbsp; STRONGER KARNATAKA
+                    </div>
+                </section>
 
-                    <form
-                        className="auth-form"
-                        onSubmit={handleSubmit}
-                    >
+                <section className="ci-login-card">
+                    <div className="ci-auth-kicker">SECURE ACCESS</div>
+                    <h2>Welcome</h2>
+                    <p className="ci-auth-subtitle">
+                        Sign in to access the Crime Intelligence platform.
+                    </p>
 
-                        <div className="form-group">
+                    {error && <div className="ci-auth-error">{error}</div>}
 
-                            <label>
-                                Username
-                            </label>
-
+                    <form onSubmit={handleSubmit}>
+                        <label>Username/Email</label>
+                        <div className="ci-field">
+                            <span>♙</span>
                             <input
                                 type="text"
-                                placeholder="Enter your Username"
+                                placeholder="Enter your username"
                                 value={email}
-                                onChange={(e) =>
-                                    setEmail(e.target.value)
-                                }
-                                autoComplete="email"
+                                onChange={(e) => setEmail(e.target.value)}
+                                autoComplete="username"
                                 required
                             />
-
                         </div>
 
-
-                        <div className="form-group">
-
-                            <div className="password-label">
-                                <label>
-                                    Password
-                                </label>
-                            </div>
-
-                            <div className="password-input">
-
-                                <input
-                                    type={
-                                        showPassword
-                                            ? "text"
-                                            : "password"
-                                    }
-                                    placeholder="Enter your password"
-                                    value={password}
-                                    onChange={(e) =>
-                                        setPassword(e.target.value)
-                                    }
-                                    autoComplete="current-password"
-                                    required
-                                />
-
-                                <button
-                                    type="button"
-                                    className="password-toggle"
-                                    onClick={() =>
-                                        setShowPassword(
-                                            !showPassword
-                                        )
-                                    }
-                                >
-                                    {showPassword
-                                        ? "Hide"
-                                        : "Show"}
-                                </button>
-
-                            </div>
-
+                        <label>Password</label>
+                        <div className="ci-field">
+                            <span>▣</span>
+                            <input
+                                type={showPassword ? "text" : "password"}
+                                placeholder="Enter your password"
+                                value={password}
+                                onChange={(e) => setPassword(e.target.value)}
+                                autoComplete="current-password"
+                                required
+                            />
+                            <button
+                                type="button"
+                                className="ci-field-action"
+                                onClick={() => setShowPassword((v) => !v)}
+                            >
+                                {showPassword ? "Hide" : "Show"}
+                            </button>
                         </div>
 
-
-                        <button
-                            className="auth-submit"
-                            type="submit"
-                            disabled={loading}
-                        >
-                            {loading ? (
-                                <>
-                                    <span className="spinner"></span>
-                                    Signing in...
-                                </>
-                            ) : (
-                                <>
-                                    Sign in
-                                    <span>→</span>
-                                </>
-                            )}
+                        <button className="ci-login-submit" type="submit" disabled={loading}>
+                            {loading ? "Signing in..." : <>Sign in <span>→</span></>}
                         </button>
-
                     </form>
 
-
-                    <div className="auth-register">
-
-                        <span>
-                            Don't have a citizen account?
-                        </span>
-
-                        <button
-                            onClick={() =>
-                                navigate("/register")
-                            }
-                        >
-                            Create account
-                        </button>
-
+                    <div className="ci-login-switch">
+                        <span>Don't have an account?</span>
+                        <button type="button" onClick={() => navigate("/register")}>Create account</button>
                     </div>
 
-
-                    <div className="auth-security-note">
-                        <span>🔒</span>
-                        Your session is protected by
-                        authenticated role-based access.
+                    
+                    <div className="ci-secure-line">
+                        🔒&nbsp; Your session is protected by authenticated role-based access.
                     </div>
-
-                </div>
-
+                </section>
             </div>
-
         </div>
     );
 }

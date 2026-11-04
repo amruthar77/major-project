@@ -9,12 +9,11 @@ export default function DashboardChart({
         <div
             onClick={onClick}
             className={`
-                bg-white
-                rounded-xl
+                modern-panel
+                rounded-2xl
                 shadow-sm
                 hover:shadow-lg
-                transition
-                border
+                transition-all duration-200
                 overflow-hidden
                 ${className}
             `}
@@ -22,7 +21,7 @@ export default function DashboardChart({
 
             {title && (
 
-                <div className="flex justify-between items-center p-5 border-b">
+                <div className="flex justify-between items-center p-5 border-b border-slate-200/60">
 
                     <h2 className="text-lg font-semibold text-slate-800">
 

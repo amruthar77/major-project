@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../services/api";
-import Navbar from "../components/Navbar";
+import DashboardLayout from "../layouts/DashboardLayout";
 
 export default function MyReports() {
   const navigate = useNavigate();
@@ -68,6 +68,7 @@ export default function MyReports() {
   };
 
   return (
+    <DashboardLayout>
     <div className="my-reports-page">
 
       <div className="my-reports-header">
@@ -530,6 +531,6 @@ export default function MyReports() {
       `}</style>
 
       </div>
-    
+    </DashboardLayout>
   );
 }

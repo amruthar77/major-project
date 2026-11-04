@@ -1,13 +1,10 @@
-import Navbar from "../components/Navbar";
+import DashboardLayout from "../layouts/DashboardLayout";
 import ReportForm from "../components/community/ReportForm";
 
 export default function CitizenReport() {
     return (
-        <div className="min-h-screen bg-slate-100">
-
-            <Navbar hideMenu />
-
-            <main className="p-6 overflow-auto">
+        <DashboardLayout>
+            <main className="citizen-report-main p-6 overflow-auto">
 
                 <div className="max-w-5xl mx-auto">
 
@@ -27,7 +24,6 @@ export default function CitizenReport() {
                 </div>
 
             </main>
-
-        </div>
+        </DashboardLayout>
     );
 }

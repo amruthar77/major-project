@@ -21,13 +21,13 @@ export default function DashboardCard({
     return (
 
         <div
-            className="bg-white rounded-xl shadow-md p-6 border-l-4 hover:shadow-lg transition"
+            className="gradient-card rounded-2xl shadow-md p-6 border-l-4 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200"
             style={{ borderColor: color }}
         >
 
             <div className="flex items-center justify-between">
 
-                <p className="text-gray-500 font-medium">
+                <p className="text-slate-500 font-medium">
 
                     {title}
 
@@ -37,7 +37,7 @@ export default function DashboardCard({
 
             </div>
 
-            <h2 className="text-4xl font-bold mt-5">
+            <h2 className="text-4xl font-bold mt-5 text-slate-800">
 
                 {value}
 

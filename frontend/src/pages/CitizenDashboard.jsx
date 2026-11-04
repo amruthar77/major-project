@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { FaMapMarkedAlt, FaClipboardList, FaExclamationTriangle } from "react-icons/fa";
-import Navbar from "../components/Navbar";
+import DashboardLayout from "../layouts/DashboardLayout";
 
 export default function CitizenDashboard() {
 
@@ -9,9 +9,8 @@ export default function CitizenDashboard() {
     const { user } = useAuth();
 
     return (
-        <div className="min-h-screen bg-slate-100">
-            <Navbar hideMenu />
-            <main className="p-6 md:p-8">
+        <DashboardLayout>
+            <main className="citizen-dashboard-main p-6 md:p-8">
 
 
             {/* HEADER */}
@@ -231,6 +230,6 @@ export default function CitizenDashboard() {
             </div>
 
             </main>
-        </div>
+        </DashboardLayout>
     );
 }

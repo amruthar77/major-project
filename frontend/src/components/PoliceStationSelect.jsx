@@ -133,7 +133,7 @@ export default function PoliceStationSelect({
       </div>
 
       {open && (
-        <div className="absolute mt-2 w-full rounded-xl border border-slate-200 bg-white text-slate-800 shadow-xl max-h-72 overflow-y-auto z-30">
+        <div className="absolute mt-2 w-full rounded-xl border border-indigo-200/40 bg-slate-900 text-slate-100 shadow-2xl shadow-indigo-900/20 max-h-72 overflow-y-auto z-30">
 
           {filteredStations.length > 0 ? (
 
@@ -141,7 +141,7 @@ export default function PoliceStationSelect({
             <button
   key={station}
   onClick={() => handleSelect(station)}
-  className="w-full px-4 py-3 text-left text-slate-200 bg-slate-900 hover:bg-slate-700 hover:text-white transition-colors duration-150"
+  className="w-full px-4 py-3 text-left text-slate-200 bg-slate-900 hover:bg-indigo-800 hover:text-white transition-colors duration-150"
 >
   🚔 {station}
 </button>
@@ -149,7 +149,7 @@ export default function PoliceStationSelect({
 
           ) : (
 
-            <div className="px-4 py-3 text-gray-500">
+            <div className="px-4 py-3 text-slate-400 bg-slate-900">
               No stations found
             </div>
 

@@ -1,109 +1,159 @@
-import { FiMenu, FiLogOut } from "react-icons/fi";
+import { FiHome, FiLogOut, FiSearch, FiUser } from "react-icons/fi";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import emblem from "../assets/portal/karnataka-emblem.png";
+import vidhanaSoudha from "../assets/portal/vidhana-soudha-silhouette.png";
 
-export default function Navbar({ onMenuClick, hideMenu = false }) {
+const roleLabel = {
+    ADMIN: "Administrator",
+    POLICE: "Police Officer",
+    CITIZEN: "Citizen",
+};
 
+export default function Navbar() {
     const navigate = useNavigate();
     const { user, logout } = useAuth();
 
-    const role = user?.role || "USER";
-
-    const roleLabel = {
-        ADMIN: "Administrator",
-        POLICE: "Police Officer",
-        CITIZEN: "Citizen"
-    };
-
-    const organizationLabel = {
-        ADMIN: "System Administration",
-        POLICE: user?.police_station || "Bengaluru City Police",
-        CITIZEN: "Community Safety Portal"
-    };
-
-    // Get the logged-in user's name
+    const role = user?.role || "CITIZEN";
     const displayName =
         user?.name ||
         user?.full_name ||
         user?.fullName ||
         user?.username ||
-        user?.email ||
         roleLabel[role];
 
+    const go = (path) => navigate(path);
+
     const handleLogout = async () => {
-        try {
-            await logout();
-            navigate("/login", { replace: true });
-        } catch (error) {
-            console.error("Logout failed:", error);
-        }
+        await logout();
+        navigate("/login", { replace: true });
     };
 
+    const homePath =
+        role === "ADMIN"
+            ? "/"
+            : role === "POLICE"
+                ? "/police"
+                : "/citizen";
+
     return (
-        <header className="bg-white shadow-sm border-b px-6 py-4 flex justify-between items-center">
+        <>
+            <header className="gov-header">
+                <img
+                    className="gov-vidhana"
+                    src={vidhanaSoudha}
+                    alt=""
+                    aria-hidden="true"
+                />
 
-            {/* LEFT */}
-            <div className="flex items-center gap-4">
-
-                {!hideMenu && (
-                    <button
-                        onClick={onMenuClick}
-                        className="p-2 rounded-lg hover:bg-slate-800 transition"
-                    >
-                        <FiMenu size={24} />
-                    </button>
-                )}
-
-                <div>
-                    <h2 className="text-2xl font-semibold text-slate-800">
-                        Crime Intelligence Dashboard
-                    </h2>
-
-                    <p className="text-gray-500">
-                        AI-Based Crime Analysis & Public Safety
-                    </p>
-                </div>
-
-            </div>
-
-            {/* RIGHT */}
-            <div className="flex items-center gap-6">
-
-                <div className="text-right">
-
-                    <div className="font-semibold text-slate-700">
-                        {displayName}
-                    </div>
-
-                    <div className="text-sm text-gray-500">
-                        {organizationLabel[role]}
-                    </div>
-
-                </div>
-
-                <button
-                    onClick={handleLogout}
-                    className="
-                        flex items-center gap-2
-                        px-4 py-2
-                        rounded-lg
-                        border border-slate-200
-                        text-slate-600
-                        hover:bg-red-50
-                        hover:text-red-600
-                        hover:border-red-200
-                        transition
-                    "
+                <div
+                    className="gov-brand"
+                    onClick={() => go(homePath)}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(event) => {
+                        if (event.key === "Enter" || event.key === " ") {
+                            go(homePath);
+                        }
+                    }}
                 >
-                    <FiLogOut size={17} />
+                    <img src={emblem} alt="Karnataka emblem" />
+                    <div>
+                        <div className="gov-brand-kannada">
+                            ಕರ್ನಾಟಕ ರಾಜ್ಯ ಪೊಲೀಸ್
+                        </div>
+                        <h1>Karnataka State Police</h1>
+                        <span>Government of Karnataka</span>
+                    </div>
+                </div>
 
-                    <span className="font-medium">
-                        Logout
+                <div className="gov-utility">
+                    <span className="gov-user">
+                        <FiUser /> {displayName}
                     </span>
+
+                    <button className="gov-logout" onClick={handleLogout}>
+                        <FiLogOut /> Logout
+                    </button>
+                </div>
+            </header>
+
+            <nav className="gov-nav">
+                <button
+                    className="gov-home"
+                    onClick={() => go(homePath)}
+                    aria-label="Home"
+                >
+                    <FiHome />
                 </button>
 
-            </div>
+                {(role === "ADMIN" || role === "POLICE") && (
+                    <div className="gov-nav-item">
+                        <button
+                            type="button"
+                            onClick={() => go("/prediction")}
+                        >
+                            Crime Analysis
+                        </button>
+                    </div>
+                )}
 
-        </header>
+                {(role === "ADMIN" || role === "POLICE") && (
+                    <div className="gov-nav-item">
+                        <button
+                            type="button"
+                            onClick={() => go("/patrol")}
+                        >
+                            Patrol Optimization
+                        </button>
+                    </div>
+                )}
+
+                <div className="gov-nav-item">
+                    <button
+                        type="button"
+                        onClick={() =>
+                            go(
+                                role === "CITIZEN"
+                                    ? "/citizen-report"
+                                    : "/reports"
+                            )
+                        }
+                    >
+                        Citizen Reports
+                    </button>
+                </div>
+
+                {(role === "ADMIN" || role === "POLICE") && (
+                    <div className="gov-nav-item">
+                        <button
+                            type="button"
+                            onClick={() =>
+                                go(
+                                    role === "ADMIN"
+                                        ? "/admin-management"
+                                        : "/police"
+                                )
+                            }
+                        >
+                            Administration
+                        </button>
+                    </div>
+                )}
+
+                <div className="gov-nav-item">
+                    <button
+                        type="button"
+                        onClick={() => go("/about")}
+                    >
+                        About Us
+                    </button>
+                </div>
+
+                {/* <button className="gov-search" aria-label="Search">
+                    <FiSearch />
+                </button> */}
+            </nav>
+        </>
     );
 }
