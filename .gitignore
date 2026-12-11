@@ -42,7 +42,7 @@ torch_test/
 __pycache__/
 *.py[cod]
 
-# Environment variables and secrets
+# Environment variables and secretscd
 .env
 .env.*
 !.env.example
@@ -63,3 +63,5 @@ Thumbs.db
 
 # Temporary files
 *.tmp
+/backend2.zip
+/frontend.zip

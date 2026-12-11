@@ -1119,10 +1119,9 @@ export default function PoliceDashboard() {
                                                         }}
                                                     >
                                                         {
-                                                            spot?.village_area_name ||
-                                                            spot?.area ||
-                                                            "Unknown Area"
-                                                        }
+    spot?.area_name ||
+    "Unknown Area"
+}
                                                     </div>
 
 

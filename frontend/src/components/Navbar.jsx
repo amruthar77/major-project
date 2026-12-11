@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import emblem from "../assets/portal/karnataka-emblem.png";
 import vidhanaSoudha from "../assets/portal/vidhana-soudha-silhouette.png";
+import policeLogo from "../assets/logo_project2.jpeg";
 
 const roleLabel = {
     ADMIN: "Administrator",
@@ -57,13 +58,13 @@ export default function Navbar() {
                         }
                     }}
                 >
-                    <img src={emblem} alt="Karnataka emblem" />
+                    <img src={policeLogo} alt="Karnataka State Police" /> 
                     <div>
                         <div className="gov-brand-kannada">
                             ಕರ್ನಾಟಕ ರಾಜ್ಯ ಪೊಲೀಸ್
                         </div>
-                        <h1>Karnataka State Police</h1>
-                        <span>Government of Karnataka</span>
+                        <b>Karnataka Policing</b>
+                        {/* <span>Government of Karnataka</span> */}
                     </div>
                 </div>
 
@@ -124,31 +125,27 @@ export default function Navbar() {
                     </button>
                 </div>
 
-                {(role === "ADMIN" || role === "POLICE") && (
-                    <div className="gov-nav-item">
-                        <button
-                            type="button"
-                            onClick={() =>
-                                go(
-                                    role === "ADMIN"
-                                        ? "/admin-management"
-                                        : "/police"
-                                )
-                            }
-                        >
-                            Administration
-                        </button>
-                    </div>
-                )}
+                {role === "ADMIN" && (
+    <div className="gov-nav-item">
+        <button
+            type="button"
+            onClick={() => go("/admin-management")}
+        >
+            Administration
+        </button>
+    </div>
+)}
 
-                <div className="gov-nav-item">
-                    <button
-                        type="button"
-                        onClick={() => go("/about")}
-                    >
-                        About Us
-                    </button>
-                </div>
+                {role !== "POLICE" && (
+    <div className="gov-nav-item">
+        <button
+            type="button"
+            onClick={() => go("/about")}
+        >
+            About Us
+        </button>
+    </div>
+)}
 
                 {/* <button className="gov-search" aria-label="Search">
                     <FiSearch />

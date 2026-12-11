@@ -3,6 +3,8 @@ import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import emblem from "../assets/portal/karnataka-emblem.png";
 import vidhanaSoudha from "../assets/portal/vidhana-soudha-auth.jpg";
+import policeLogo from "../assets/logo_project.jpeg";
+
 
 export default function Login() {
     const navigate = useNavigate();
@@ -51,11 +53,11 @@ export default function Login() {
             <div className="ci-login-content">
                 <section className="ci-login-left">
                     <div className="ci-ksp-auth-brand">
-                        <img src={emblem} alt="Karnataka State Police" />
+                        {/* <img src={policeLogo} alt="Karnataka State Police" /> */}
                         <div>
-                            <div className="ci-ksp-auth-kannada">ಕರ್ನಾಟಕ ರಾಜ್ಯ ಪೊಲೀಸ್</div>
-                            <div className="ci-ksp-auth-name">Karnataka State Police</div>
-                            <div className="ci-ksp-auth-gov">Government of Karnataka</div>
+                            {/* <div className="ci-ksp-auth-kannada">ಕರ್ನಾಟಕ ರಾಜ್ಯ ಪೊಲೀಸ್</div> */}
+                            {/* <div className="ci-ksp-auth-name">GRIDGUARD</div> */}
+                            {/* <div className="ci-ksp-auth-gov">Government of Karnataka</div> */}
                         </div>
                     </div>
 
