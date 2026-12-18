@@ -111,19 +111,19 @@ export default function Navbar() {
                 )}
 
                 <div className="gov-nav-item">
-                    <button
-                        type="button"
-                        onClick={() =>
-                            go(
-                                role === "CITIZEN"
-                                    ? "/citizen-report"
-                                    : "/reports"
-                            )
-                        }
-                    >
-                        Citizen Reports
-                    </button>
-                </div>
+    <button
+        type="button"
+        onClick={() =>
+            go(
+                role === "CITIZEN"
+                    ? "/citizen-report"
+                    : "/reports"
+            )
+        }
+    >
+        {role === "CITIZEN" ? "Report an Incident" : "Citizen Reports"}
+    </button>
+</div>
 
                 {role === "ADMIN" && (
     <div className="gov-nav-item">
